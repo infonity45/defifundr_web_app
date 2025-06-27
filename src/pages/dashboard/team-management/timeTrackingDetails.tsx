@@ -41,7 +41,9 @@ function TimeTrackingDetails() {
     });
     setShowCtaButton(false);
   };
-  const handleOnReject = () => {
+  const handleOnReject = (reason: string) => {
+    console.log(reason);
+
     // Logic to handle rejection of the timesheet
     console.log("Timesheet rejected");
     // You can add further actions like updating the status in the backend
@@ -50,6 +52,7 @@ function TimeTrackingDetails() {
         return {
           ...prev,
           status: "Rejected",
+          rejectionReason: reason,
         };
       }
       return prev;
@@ -86,7 +89,10 @@ function TimeTrackingDetails() {
       />
       <div className="p-4 space-y-4 dark:bg-gray-600">
         {timeSheetDetail ? (
-          <TimeSheetDetailsCard timeSheetDetail={timeSheetDetail} />
+          <TimeSheetDetailsCard
+            records={timeSheetDetail}
+            type="time tracking"
+          />
         ) : (
           <div className="flex items-center justify-center w-full h-full bg-white rounded-lg dark:bg-gray-500">
             <p className="text-gray-600 dark:text-gray-200">
@@ -100,8 +106,8 @@ function TimeTrackingDetails() {
             contractor={contractor}
             contract={contract}
             onApprove={handleOnApprove}
-            onReject={handleOnReject}
             showCtaButton={showCtaButton}
+            onReject={handleOnReject}
           />
         )}
       </div>

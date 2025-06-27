@@ -9,9 +9,7 @@ function TimeTrackingTabContent({
   timeSheetRecords,
 }: TimeTrackingTabContentProps) {
   const [search, setSearch] = useState("");
-  const [showModal, setShowModal] = useState(false);
   const [filteredData, setFilteredData] = useState(timeSheetRecords);
-  console.log(timeSheetRecords.length);
 
   useEffect(() => {
     const filtered = timeSheetRecords.filter((record) =>
